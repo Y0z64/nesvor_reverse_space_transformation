@@ -1,0 +1,22 @@
+[project]
+name = "recon-segmentation"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "nibabel>=5.4.2",
+    "scipy>=1.11.0",
+    "numpy>=1.24.0",
+    "napari>=0.7.0",
+    "napari-nifti>=0.0.17",
+    "pyqt6>=6.11.0",
+]
+
+[dependency-groups]
+dev = [
+    "niicat",
+]
+
+[tool.uv.sources]
+niicat = { path = "../../../niicat" }
