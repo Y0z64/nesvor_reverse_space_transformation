@@ -14,9 +14,4 @@ dependencies = [
 ]
 
 [dependency-groups]
-dev = [
-    "niicat",
-]
-
-[tool.uv.sources]
-niicat = { path = "../../../niicat" }
+dev = []

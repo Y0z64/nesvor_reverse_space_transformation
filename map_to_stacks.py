@@ -14,11 +14,15 @@ Output: stack_space/stack_{NN:02d}_raw.nii.gz
 """
 
 import json
+import os
 import nibabel as nib
 import numpy as np
 from pathlib import Path
 
-LOCAL_STACK_DIR = Path('/home/yair/Projects/Data/MR-Fetal_Neuro_Indications-23047787-20140428/best_images_crop')
+LOCAL_STACK_DIR = Path(os.environ.get(
+    'IA_STACK_DIR',
+    '/home/yair/Projects/Data/MR-Fetal_Neuro_Indications-23047787-20140428/best_images_crop',
+))
 SIMULATED_DIR   = Path('simulated_slices')
 SEG_DIR         = Path('segmentation_raw_slices')
 OUTPUT_DIR      = Path('stack_space')
@@ -139,6 +143,23 @@ def main():
         if not raw_link.exists():
             # Save a copy with same affine so napari opens all three together
             raw_link.symlink_to(local_path.resolve())
+
+    # Write a manifest so each stack_NN_*.nii.gz can be traced back to its raw stack
+    # without re-parsing provenance.json. Crop and brain entries pair by raw_stem.
+    manifest = []
+    for stack_idx in sorted(stacks.keys()):
+        stack_name = stacks[stack_idx][0][1]['stack_name']
+        name = Path(stack_name).name
+        is_crop = '_brain_crop' in name
+        raw_stem = name.replace('_brain_crop.nii.gz', '').replace('_brain.nii', '')
+        manifest.append({
+            'stack_index': stack_idx,
+            'kind':        'crop' if is_crop else 'brain',
+            'stack_name':  name,
+            'raw_stem':    raw_stem,
+        })
+    with open(OUTPUT_DIR / 'manifest.json', 'w') as f:
+        json.dump(manifest, f, indent=2)
 
     print()
     print(f'Done. Files in {OUTPUT_DIR}/:')

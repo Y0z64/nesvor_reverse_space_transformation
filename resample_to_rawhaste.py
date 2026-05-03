@@ -13,13 +13,15 @@ Output: stack_space/stack_{XX:02d}_seg_rawhaste.nii.gz (with raw HASTE affine)
 """
 
 import json
+import os
 import nibabel as nib
 import numpy as np
 from pathlib import Path
 
-BEST_CROP_DIR = Path('/home/yair/Projects/Data/MR-Fetal_Neuro_Indications-23047787-20140428/best_images_crop')
-RAW_DIR       = Path('/home/yair/Projects/Data/MR-Fetal_Neuro_Indications-23047787-20140428/raw')
-BRAIN_DIR     = Path('/home/yair/Projects/Data/MR-Fetal_Neuro_Indications-23047787-20140428/brain')
+_DATA_ROOT = '/home/yair/Projects/Data/MR-Fetal_Neuro_Indications-23047787-20140428'
+BEST_CROP_DIR = Path(os.environ.get('IA_STACK_DIR', f'{_DATA_ROOT}/best_images_crop'))
+RAW_DIR       = Path(os.environ.get('IA_RAW_DIR',   f'{_DATA_ROOT}/raw'))
+BRAIN_DIR     = Path(os.environ.get('IA_BRAIN_DIR', f'{_DATA_ROOT}/brain'))
 STACK_DIR     = Path('stack_space')
 
 
